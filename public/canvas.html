@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>feralink canvas</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="canvas.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <img src="./images/feralink.svg" alt="feralink" class="logo">
+    <span class="brand-name">feralink</span>
+  </div>
+  <div class="user">
+    <span class="username">de_spooky</span>
+    <div class="avatar"></div>
+  </div>
+</header>
+
+<div class="canvas-top">
+  <div class="left">
+    <button class="back" id="back"><img src="./logos/arrow_back.svg" width="20" height="20"></button>
+    <span class="title" id="canvasTitle">canvas</span>
+  </div>
+  <div class="controls">
+    <label><input id="size" type="range" min="1" max="80" value="8"></label>
+    <label><input id="color" type="color" value="#000000"></label>
+    <button id="toolBrush" class="tab active"><img src="logos/brush.svg" width="20" height="20"></button>
+    <button id="toolEraser" class="tab"><img src="logos/eraser.svg" width="20" height="20"></button>
+    <button id="clear" class="tab">CLEAN</button>
+    <button id="prevStage" class="tab">PREV</button>
+    <button id="nextStage" class="tab">NEXT</button>
+    <div class="stage-indicator" id="stageInfo">STAGE 1/1</div>
+    <div class="save-controls" id="saveControls" style="display:none">
+      <button id="save" class="tab">SAVE</button>
+      <button id="delete" class="tab hidden">DELETE</button>
+    </div>
+  </div>
+</div>
+
+<div class="canvas-stage">
+  <div class="board" id="board">
+    <canvas id="base"></canvas>
+    <canvas id="stencil"></canvas>
+    <canvas id="me"></canvas>
+    <div id="eraserCursor" class="eraser-cursor"></div>
+  </div>
+
+  <aside class="sidebar" id="sidebar">
+    <div>
+      <div class="room-code" id="roomCodeBlock">
+        <span>ROOM:</span><span id="roomCode">—</span>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button class="pm-btn" id="copyRoom">COPY</button>
+        <button class="pm-btn" id="leaveRoom">LEAVE</button>
+      </div>
+    </div>
+
+    <div class="status-panel" id="statusPanel">STATUS: NOT CONNECTED >_<</div>
+  </aside>
+</div>
+
+<div class="modal-overlay" id="confirmModal">
+  <div class="modal">
+    <div id="confirmText">ARE YOU SURE YOU WANT TO DELETE THIS MASTERPIECE? ˙𐃷˙</div>
+    <div class="modal-buttons">
+      <button class="btn" id="confirmYes">YES</button>
+      <button class="btn" id="confirmNo">NO</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="saveModal">
+  <div class="modal">
+    <div>NAME YOUR PROJECT ദ്ദി◝ ⩊ ◜.ᐟ</div>
+    <div class="rename-input">
+      <input id="saveTitleInput" placeholder="NAME">
+      <button id="saveTitleBtn" class="tab">OK</button>
+    </div>
+  </div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

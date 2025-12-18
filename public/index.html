@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>feralink gallery</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <img src="./images/feralink.svg" alt="feralink" class="logo">
+    <span class="brand-name">feralink</span>
+  </div>
+  <div class="user">
+    <span class="username">de_spooky</span>
+    <div class="avatar"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="tabs">
+    <button class="tab active" data-tab="gallery"><img class="gallery" src="./images/gallery.svg" alt="">gallery</button>
+    <button class="tab" data-tab="courses"><img class="courses" src="./images/courses.svg" alt="">courses</button>
+  </nav>
+
+  <section class="grid" id="grid">
+    <div class="card-wrapper" data-tab="gallery" data-project="new">
+      <a class="card new card-project" href="canvas.html?id=new" data-project="new">
+        <img class="plus" src="./images/plus.svg" alt="">
+      </a>
+      <div class="meta">new canvas</div>
+    </div>
+
+    <div class="card-wrapper" data-tab="courses">
+      <a class="card card-project" href="canvas.html?id=star-friends" data-project="star-friends">
+        <img src="./images/star_friends.svg" alt="">
+      </a>
+      <div class="label">star friends</div>
+    </div>
+
+    <div class="card-wrapper" data-tab="courses">
+      <a class="card card-project" href="canvas.html?id=kitty-cat" data-project="kitty-cat">
+        <img src="./images/kitty_cat.svg" alt="">
+      </a>
+      <div class="label">kitty cat</div>
+    </div>
+  </section>
+</main>
+
+<script src="index.js"></script>
+</body>
+</html>
